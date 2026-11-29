@@ -814,6 +814,9 @@ app.post('/api/ai/scope', requireLogin, express.json({ limit: '100kb' }), async 
     res.json({ text });
   } catch (e) {
     console.error(`AI scope failed: ${e.message}`);
+    // 401 = the API key expired, was deleted, or was pasted wrong.
+    if (e.status === 401) return res.status(503).json({ error: 'The AI key has expired or isn’t valid. Make a new key at platform.claude.com and update ANTHROPIC_API_KEY in Render.' });
+    if (e.status === 400 && /credit|billing/i.test(e.message)) return res.status(503).json({ error: 'The Claude account is out of credit. Add credit at platform.claude.com → Billing.' });
     const status = e.status === 503 || e.status === 422 ? e.status : 502;
     res.status(status).json({ error: status === 502 ? 'Claude couldn’t be reached right now. Please try again in a minute.' : e.message });
   }
