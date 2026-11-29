@@ -109,10 +109,16 @@ The owner works mostly from an **iPad in Safari** and is not a developer. Explai
   - **Prefill:** `?customer=ID` on /contracts/new and /orders/new prefills the form. The customer page links to both.
   - **Import:** on first run, customers were built from existing documents, matched by creator and name.
   - **Team members:** see only their own customers.
+- **Estimates** (`/estimates`; files `lib/estimates.js`, `lib/routes-estimates.js`, `lib/views-estimates.js`, `lib/pdf-estimate.js`; stored in `db.estimates`, numbered EST-1001…). Based on the owner's Builder's Book Bid-Proposal (form 201), but in the clean invoice-style layout the owner chose ("same clean version"), not a copy of the paper form.
+  - **Fields:** customer fields (same names as contracts, with the Customer picker), job address (optional, "same as above"), scope, line items (description + amount; total = sum), "show each item's price" toggle, payment terms text, start date, days to complete, valid for N days (default 30), notes. `preparedBy` = member's name or the owner's signer name.
+  - **PDF:** parties, scope, items, total with the amount in words, payments, schedule, notes, performance-bond + CSLB notices, "not a contract" statement, Respectfully submitted / Approval block, then the Mechanics Lien Warning page (text from `contract-text.js`).
+  - **Customer:** emailed with the PDF and a link to `/e/:token` (hidden in logs), where they approve by typing their name and signing, or decline. Approval emails the owner, the creator and the customer.
+  - **Status:** draft, sent, viewed, accepted (shown "Approved"), declined, or expired (shown when past valid-until and not answered). "Mark as approved" covers in-person/paper approvals. Approved estimates are locked; Duplicate makes a new version.
+  - **Turn into contract:** `/contracts/new?estimate=ID` prefills the contract (price = total, completion = start + days, items appended to the description) and links them (`estimateId` on the contract, `contractId` on the estimate).
 - **Top menu:** Dashboard · Documents · Invoices · Customers · Estimates · + New · Settings · Log out. The current page is underlined.
   - **Dashboard** (`/dashboard`) holds the "at a glance" totals, the year picker and the Business tiles. Everyone lands there after logging in.
   - **Documents** (`/`) is just the list, with the New buttons and status filters.
-  - **Estimates** (`/estimates`) is a "Coming soon" placeholder page (`views.comingSoon`) until it's built.
+  - **Estimates** (`/estimates`): see below.
 - **Branding:** the app is named **"Onyx General Building CRM (Version BadAss 0.5)"** (`appName`; formerly "Onyx Contracts Hub"). Customers see only the company name.
 
 ## Deployment (Render)

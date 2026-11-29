@@ -33,7 +33,7 @@ app.disable('x-powered-by');
 app.use((req, res, next) => {
   const t = Date.now();
   res.on('finish', () => {
-    const p = req.path.replace(/^\/s\/[^/]+/, '/s/…'); // hide customers' private links
+    const p = req.path.replace(/^\/(s|e)\/[^/]+/, '/$1/…'); // hide customers' private links
     console.log(`${req.method} ${p} ${res.statusCode} ${Date.now() - t}ms`);
   });
   next();
@@ -152,7 +152,7 @@ const CONTRACT_FIELDS = [
   'number', 'date', 'projectName', 'customerId',
   'ownerName', 'owner2Name', 'ownerAddress', 'ownerCityStateZip', 'ownerPhone', 'ownerFax', 'ownerEmail',
   'workAddress', 'workCityStateZip', 'lender', 'description', 'commencement', 'startDate', 'completionDate',
-  'contractPrice', 'downPayment', 'financeCharge', 'allowances', 'changeOrderFee', 'salesmanName', 'salesmanReg',
+  'contractPrice', 'downPayment', 'financeCharge', 'allowances', 'changeOrderFee', 'salesmanName', 'salesmanReg', 'estimateId',
 ];
 const asList = (v) => (Array.isArray(v) ? v : v === undefined ? [] : [v]);
 
@@ -251,6 +251,21 @@ function customerPrefill(req) {
   return { customerId: c.id, ...Object.fromEntries(CUSTOMER_KEYS.map((k) => [k, c[k] || ''])) };
 }
 
+// Prefill a new contract from ?estimate=ID (customer, address, work, price, dates).
+function estimatePrefill(req) {
+  const e = store.getEstimate(req.query.estimate);
+  if (!e || !(isOwner(req) || e.createdBy === req.user.id)) return {};
+  const E = require('./lib/estimates');
+  const lines = (e.items || []).map((it) => `- ${it.description}`).join('\n');
+  return {
+    estimateId: e.id, customerId: e.customerId || '', projectName: e.projectName,
+    ...Object.fromEntries(CUSTOMER_KEYS.map((k) => [k, e[k] || ''])),
+    workAddress: e.workAddress || e.ownerAddress || '', workCityStateZip: e.workAddress ? e.workCityStateZip || '' : e.ownerCityStateZip || '',
+    description: [e.description, lines].filter(Boolean).join('\n'),
+    contractPrice: String(E.total(e)), startDate: e.startDate || '', completionDate: E.finishDate(e),
+  };
+}
+
 async function pdfFor(order) {
   // Once the owner has signed, serve the frozen signed copy.
   if (order.signedPdf && fs.existsSync(store.pdfPath(order.signedPdf))) {
@@ -329,11 +344,6 @@ app.get('/', requireLogin, (req, res) => {
 
 app.get('/leads', requireLogin, (req, res) => res.redirect('/customers'));
 
-app.get('/estimates', requireLogin, (req, res) => html(res, views.comingSoon({
-  company, active: 'estimates', title: 'Estimates',
-  lead: 'Build and send professional estimates, then convert approved ones into contracts.',
-  items: ['Line items with materials and labor', 'Send for approval by email', 'Approved estimate → Home Improvement Contract'],
-})));
 
 app.get('/new', requireLogin, (req, res) => html(res, views.newChooser({ company })));
 
@@ -344,6 +354,7 @@ app.get('/contracts/new', requireLogin, (req, res) => {
     changeOrderFee: '20', commencement: s.defaultCommencement || 'Delivery of materials or start of work at the job site',
     salesmanName: s.salesmanName || '', salesmanReg: s.salesmanReg || '', payments: [],
     ...customerPrefill(req),
+    ...estimatePrefill(req),
     // A team member's own salesperson registration goes on their contracts.
     ...(!isOwner(req) && store.getUser(req.user.id)?.hisNumber ? { salesmanName: req.user.name, salesmanReg: store.getUser(req.user.id).hisNumber } : {}),
   };
@@ -354,7 +365,14 @@ app.post('/contracts', requireLogin, (req, res) => {
   const fields = readContractForm(req.body);
   const err = validateContract(fields);
   if (err) { console.log(`New contract not saved: ${err}`); return html(res, views.contractForm({ company, order: fields, isNew: true, pastCustomers: pastCustomers(req), error: err }), 400); }
+  const est = store.getEstimate(fields.estimateId);
+  if (!est || !(isOwner(req) || est.createdBy === req.user.id)) fields.estimateId = '';
   const order = store.createOrder({ ...attachCustomer(req, fields), ...creator(req) });
+  if (fields.estimateId) {
+    store.updateEstimate(est.id, { contractId: order.id });
+    store.addEstimateEvent(est.id, `Turned into contract ${order.number}`);
+    store.addEvent(order.id, 'created', `Made from estimate ${est.number}`);
+  }
   setFlash(req, `Contract ${order.number} saved. Review it, then send it to the customer.`);
   res.redirect(`/orders/${order.id}`);
 });
@@ -775,6 +793,11 @@ require('./lib/routes-places')(app, { requireLogin });
 
 require('./lib/routes-customers')(app, {
   company, html, setFlash, takeFlash, requireLogin, isOwner, creator, canSeeCustomer, visibleOrders, CUSTOMER_KEYS,
+  notFound: (res) => html(res, views.notFound({ company }), 404),
+});
+
+require('./lib/routes-estimates')(app, {
+  company, html, setFlash, takeFlash, requireLogin, isOwner, creator, pastCustomers, attachCustomer, customerPrefill, appUrl: APP_URL,
   notFound: (res) => html(res, views.notFound({ company }), 404),
 });
 
