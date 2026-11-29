@@ -791,6 +791,34 @@ app.post('/s/:token/decline', loadByToken, (req, res) => {
 
 require('./lib/routes-places')(app, { requireLogin });
 
+// ---------- AI: write / fix a scope of work (Claude) ----------
+const aiUse = new Map(); // user id -> recent request times (max 40 an hour each)
+app.post('/api/ai/scope', requireLogin, express.json({ limit: '100kb' }), async (req, res) => {
+  const now = Date.now();
+  const recent = (aiUse.get(req.user.id) || []).filter((t) => now - t < 60 * 60 * 1000);
+  if (recent.length >= 40) return res.status(429).json({ error: 'That’s a lot of AI requests this hour. Please try again a bit later.' });
+  aiUse.set(req.user.id, [...recent, now]);
+  const b = req.body || {};
+  const ctxIn = b.context || {};
+  try {
+    const text = await require('./lib/ai').scope({
+      mode: b.mode === 'fix' ? 'fix' : 'write',
+      text: String(b.text || '').slice(0, 8000),
+      docType: String(b.docType || 'estimate').slice(0, 40),
+      context: {
+        projectName: String(ctxIn.projectName || '').slice(0, 200),
+        workAt: String(ctxIn.workAt || '').slice(0, 200),
+        items: (Array.isArray(ctxIn.items) ? ctxIn.items : []).slice(0, 40).map((s) => String(s).slice(0, 300)),
+      },
+    });
+    res.json({ text });
+  } catch (e) {
+    console.error(`AI scope failed: ${e.message}`);
+    const status = e.status === 503 || e.status === 422 ? e.status : 502;
+    res.status(status).json({ error: status === 502 ? 'Claude couldn’t be reached right now. Please try again in a minute.' : e.message });
+  }
+});
+
 require('./lib/routes-customers')(app, {
   company, html, setFlash, takeFlash, requireLogin, isOwner, creator, canSeeCustomer, visibleOrders, CUSTOMER_KEYS,
   notFound: (res) => html(res, views.notFound({ company }), 404),

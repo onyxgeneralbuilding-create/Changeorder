@@ -31,6 +31,7 @@ The owner works mostly from an **iPad in Safari** and is not a developer. Explai
   - It works on any `ownerAddress` or `workAddress` input and fills the matching City, State & Zip.
   - The city comes from the community name Google shows in the suggestion (e.g. Granada Hills), not the official locality (Los Angeles).
   - The key must also allow "Places API (New)" Autocomplete; it's the same API, so the existing restriction covers it.
+- **AI scope writing** (`lib/ai.js`, `public/ai.js`, `POST /api/ai/scope`): "✨ Write with AI" and "✨ Fix my writing" under every `<textarea data-ai="…">` (estimate, contract and change order scope boxes), with Undo. Calls Claude through the official `@anthropic-ai/sdk` with `ANTHROPIC_API_KEY` (Render env var; the browser never sees it). Model `claude-opus-5-5`, effort low, server-side refusal fallback on (`fallbacks: "default"`). The prompt forbids inventing prices, dates, quantities, brands, warranties or legal terms and uses [brackets] for missing details. Login required; 40 requests per user per hour.
 - Renewal reminder emails (`lib/reminders.js`) are checked hourly inside the app. They go out 60, 30, 7 and 1 days before, on the day, and once if lapsed.
 
 ## Files

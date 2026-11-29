@@ -345,3 +345,8 @@ dl.mini dd { margin: 0; text-align: right; font-variant-numeric: tabular-nums; }
 .pm-row { margin-bottom: .6rem; }
 .pm-row label { margin-bottom: .3rem; }
 .pm-row .check.small { font-size: .88rem !important; color: var(--muted); }
+
+/* AI buttons under scope-of-work boxes */
+.aibar { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem .6rem; margin: -.4rem 0 1.1rem; }
+.aibar .aimsg { flex-basis: 100%; }
+.aibar .aimsg:empty { display: none; }
