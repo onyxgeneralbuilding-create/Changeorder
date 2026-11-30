@@ -101,7 +101,7 @@ function requireLogin(req, res, next) {
 }
 function requireOwner(req, res, next) {
   if (req.user && req.user.role === 'owner') return next();
-  if (req.user) return res.redirect('/');
+  if (req.user) return res.redirect('/dashboard');
   return res.redirect('/login');
 }
 const isOwner = (req) => Boolean(req.user && req.user.role === 'owner');
@@ -303,7 +303,7 @@ async function freezeSignedPdf(order) {
 app.get('/healthz', (req, res) => res.type('text').send('ok'));
 
 // ---------- auth ----------
-app.get('/login', (req, res) => html(res, views.login({ company })));
+app.get('/login', (req, res) => (req.user ? res.redirect('/dashboard') : html(res, views.login({ company }))));
 // Slow down password guessing: 10 failed tries per address per 15 minutes.
 const failures = new Map();
 app.post('/login', (req, res) => {
@@ -338,7 +338,10 @@ app.get('/dashboard', requireLogin, async (req, res) => {
   html(res, views.dashboard({ company, orders: visibleOrders(req), money: moneyStats(req, req.query.year), team: isOwner(req) ? store.listUsers() : [me].filter(Boolean), flash: takeFlash(req), year: req.query.year, settings: store.getSettings(), reviews: rv }));
 });
 
-app.get('/', requireLogin, (req, res) => {
+// The bare CRM address always opens the dashboard (old "/?status=" links go to Documents).
+app.get('/', requireLogin, (req, res) => res.redirect(req.query.status ? `/documents?status=${encodeURIComponent(req.query.status)}` : '/dashboard'));
+
+app.get('/documents', requireLogin, (req, res) => {
   html(res, views.documentsPage({ company, orders: visibleOrders(req), flash: takeFlash(req), filter: req.query.status || '' }));
 });
 
@@ -519,7 +522,7 @@ app.post('/orders/:id/send', requireLogin, loadOrder, async (req, res) => {
 app.post('/orders/:id/delete', requireLogin, loadOrder, (req, res) => {
   store.deleteOrder(req.order.id);
   setFlash(req, `${docTitle(req.order)} deleted.`);
-  res.redirect('/');
+  res.redirect('/documents');
 });
 
 app.get('/settings', requireOwner, (req, res) => {
