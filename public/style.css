@@ -374,5 +374,3 @@ dl.mini dd { margin: 0; text-align: right; font-variant-numeric: tabular-nums; }
   .pb-phone { grid-column: 2; grid-row: 1; text-align: right; }
 }
 
-/* "← Back to …" button at the top of detail pages */
-.backbtn { margin: .2rem 0 .9rem; }
