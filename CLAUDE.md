@@ -125,7 +125,7 @@ The owner works mostly from an **iPad in Safari** and is not a developer. Explai
   - **Paperwork badge:** red "expired" or amber "expires soon" (≤ 30 days) from the worst of the three dates. No reminder emails for subs yet.
   - **Dashboard:** a wide **Subcontractor Phonebook** tile at the bottom with live search, tap-to-call and tap-to-email.
   - **Next:** the owner will scan a subcontractor agreement to make it sendable for signature (the sub page has a placeholder card).
-- **Top menu:** Dashboard · Documents · Invoices · Customers · Subcontractors · Estimates · + New · Settings · Log out. The current page is underlined.
+- **Top menu** (order chosen by the owner): + New · Dashboard · Estimates · Invoices · Documents · Customers · Subcontractors · Settings · Log out. The current page is underlined.
   - **Dashboard** (`/dashboard`) holds the "at a glance" totals, the year picker and the Business tiles. Titled **"Owner’s Dashboard"** for the owner, "Name’s Dashboard" for members. Everyone lands there: after logging in, on the bare CRM address (`/` redirects to `/dashboard`) and on `/login` when already logged in.
   - **Documents** (`/documents`; old `/?status=` links redirect there) is just the list, with the New buttons and status filters.
   - **Estimates** (`/estimates`): see below.
