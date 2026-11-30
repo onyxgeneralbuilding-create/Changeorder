@@ -362,7 +362,7 @@ dl.mini dd { margin: 0; text-align: right; font-variant-numeric: tabular-nums; }
 .search.row input { flex: 1; min-width: 0; }
 .search select { font: inherit; padding: .62rem .9rem; border: 1px solid #c4c4c4; border-radius: 999px; background: #fff; color: inherit; }
 .pb-list { list-style: none; margin: 0; padding: 0; max-height: 420px; overflow-y: auto; }
-.pb-row { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1.6fr) 92px; gap: .4rem 1rem; align-items: center; padding: .65rem 0; border-top: 1px solid var(--rule); }
+.pb-row { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) minmax(0, 1.3fr) minmax(0, 1.4fr) 92px; gap: .4rem 1rem; align-items: center; padding: .65rem 0; border-top: 1px solid var(--rule); }
 .pb-row:first-child { border-top: 0; }
 .pb-row[hidden] { display: none; }
 .pb-name { text-decoration: none; color: inherit; }
@@ -374,3 +374,5 @@ dl.mini dd { margin: 0; text-align: right; font-variant-numeric: tabular-nums; }
   .pb-phone { grid-column: 2; grid-row: 1; text-align: right; }
 }
 
+.callbtn { padding: .28rem .95rem; }
+.pb-phone { display: flex; align-items: center; gap: .6rem; white-space: nowrap; }
