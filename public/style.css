@@ -376,3 +376,4 @@ dl.mini dd { margin: 0; text-align: right; font-variant-numeric: tabular-nums; }
 
 .callbtn { padding: .28rem .95rem; }
 .pb-phone { display: flex; align-items: center; gap: .6rem; white-space: nowrap; }
+td.callcol, th.callcol { width: 1%; padding-right: 0; }
