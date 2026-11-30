@@ -119,8 +119,8 @@ The owner works mostly from an **iPad in Safari** and is not a developer. Explai
   - **PDF look:** tiles and frames (owner's request, "looks naked"): shaded tiles for estimate info, prepared for and work at; a framed scope; a light gray total tile (not navy: too bold); payment and schedule cards; framed signature boxes.
   - **Turn into contract:** `/contracts/new?estimate=ID` prefills the contract (price = total, completion = start + days, items appended to the description) and links them (`estimateId` on the contract, `contractId` on the estimate).
 - **Top menu:** Dashboard · Documents · Invoices · Customers · Estimates · + New · Settings · Log out. The current page is underlined.
-  - **Dashboard** (`/dashboard`) holds the "at a glance" totals, the year picker and the Business tiles. Everyone lands there after logging in.
-  - **Documents** (`/`) is just the list, with the New buttons and status filters.
+  - **Dashboard** (`/dashboard`) holds the "at a glance" totals, the year picker and the Business tiles. Titled **"Owner’s Dashboard"** for the owner, "Name’s Dashboard" for members. Everyone lands there: after logging in, on the bare CRM address (`/` redirects to `/dashboard`) and on `/login` when already logged in.
+  - **Documents** (`/documents`; old `/?status=` links redirect there) is just the list, with the New buttons and status filters.
   - **Estimates** (`/estimates`): see below.
 - **Branding:** the app is named **"Onyx General Building CRM (Version BadAss 0.5)"** (`appName`; formerly "Onyx Contracts Hub"). Customers see only the company name.
 
