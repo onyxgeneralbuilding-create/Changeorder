@@ -120,11 +120,16 @@ The owner works mostly from an **iPad in Safari** and is not a developer. Explai
   - **Contractor signature** (`contractorSig`): the "Your signature" card on the estimate page. The owner can apply the saved Settings signature with one tap, and the owner's own estimates are auto-signed when emailed (if auto-sign is on; never on a member's estimate). Anyone can sign with a finger instead. Editing an estimate clears it. Printed above "Respectfully submitted · By".
   - **PDF look:** tiles and frames (owner's request, "looks naked"): shaded tiles for estimate info, prepared for and work at; a framed scope; a light gray total tile (not navy: too bold); payment and schedule cards; framed signature boxes.
   - **Turn into contract:** `/contracts/new?estimate=ID` prefills the contract (price = total, completion = start + days, items appended to the description) and links them (`estimateId` on the contract, `contractId` on the estimate).
-- **Top menu:** Dashboard · Documents · Invoices · Customers · Estimates · + New · Settings · Log out. The current page is underlined.
+- **Subcontractors** (`/subcontractors`; files `lib/routes-subs.js`, `lib/views-subs.js`; stored in `db.subs`). A **shared company phonebook**: everyone sees all subs and can add one; only the owner or whoever added a sub can edit or remove it.
+  - **Fields:** companyName, contactName, trade (with suggestions), CSLB license #, phone, email, address + cityStateZip (address autofill works via the `address`→`cityStateZip` pair), optional licenseExpires / glExpires / wcExpires, notes.
+  - **Paperwork badge:** red "expired" or amber "expires soon" (≤ 30 days) from the worst of the three dates. No reminder emails for subs yet.
+  - **Dashboard:** a wide **Subcontractor Phonebook** tile at the bottom with live search, tap-to-call and tap-to-email.
+  - **Next:** the owner will scan a subcontractor agreement to make it sendable for signature (the sub page has a placeholder card).
+- **Top menu:** Dashboard · Documents · Invoices · Customers · Subcontractors · Estimates · + New · Settings · Log out. The current page is underlined.
   - **Dashboard** (`/dashboard`) holds the "at a glance" totals, the year picker and the Business tiles. Titled **"Owner’s Dashboard"** for the owner, "Name’s Dashboard" for members. Everyone lands there: after logging in, on the bare CRM address (`/` redirects to `/dashboard`) and on `/login` when already logged in.
   - **Documents** (`/documents`; old `/?status=` links redirect there) is just the list, with the New buttons and status filters.
   - **Estimates** (`/estimates`): see below.
-- **Branding:** the app is named **"Onyx General Building CRM (Version BadAss 0.5)"** (`appName`; formerly "Onyx Contracts Hub"). Customers see only the company name.
+- **Branding:** the app is named **"Onyx General Building CRM (Version BadAss 0.75)"** (0.5 before Nov 30, 2026) (`appName`; formerly "Onyx Contracts Hub"). Customers see only the company name.
 
 ## Deployment (Render)
 - **Service:** the dashboard name is `onyx-contracts-hub` (the owner renamed it). The address is still https://onyx-change-orders.onrender.com.

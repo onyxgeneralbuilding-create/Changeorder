@@ -1,7 +1,7 @@
 // Address autocomplete: type in an address box, pick a suggestion, and the
-// street plus "City, State & Zip" fill in. Pairs: ownerAddress→ownerCityStateZip, workAddress→workCityStateZip.
+// street plus "City, State & Zip" fill in. Pairs: ownerAddress→ownerCityStateZip, workAddress→workCityStateZip, address→cityStateZip (subcontractors).
 (function () {
-  const PAIRS = { ownerAddress: 'ownerCityStateZip', workAddress: 'workCityStateZip' };
+  const PAIRS = { ownerAddress: 'ownerCityStateZip', workAddress: 'workCityStateZip', address: 'cityStateZip' };
   const session = () => (window.crypto && crypto.randomUUID ? crypto.randomUUID() : String(Math.random()).slice(2));
 
   function attach(input) {
@@ -80,5 +80,5 @@
     input.addEventListener('blur', () => setTimeout(close, 150));
   }
 
-  document.querySelectorAll('input[name=ownerAddress], input[name=workAddress]').forEach(attach);
+  document.querySelectorAll('input[name=ownerAddress], input[name=workAddress], input[name=address]').forEach(attach);
 })();
