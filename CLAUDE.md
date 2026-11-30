@@ -143,6 +143,7 @@ The owner works mostly from an **iPad in Safari** and is not a developer. Explai
   - Email: `SMTP_*`. `SMTP_PASS` is a Gmail App Password. The sender name comes from `EMAIL_FROM_NAME` (default "Onyx General Building"). It is built as {name, address} because a comma in "…, Inc." once made Gmail show the sender as just "Inc.".
   - `NOTIFY_EMAIL`.
   - `APP_URL` is optional; Render sets `RENDER_EXTERNAL_URL` automatically.
+- **Auto-capital:** a script in `layout` capitalizes the first letter of every text input and textarea as you type (owner's request), and sets `autocapitalize="sentences"` for iPad. It skips email, username, password, payment-detail (`pm_`), link and place fields, anything starting with http/www or containing @, and any box with `data-nocap`.
 - **Browser caching:** CSS and JS links are versioned (`?v=hash`), so Safari picks up style changes right away.
 - **Logs:** every request is logged; customer signing tokens are hidden in the logs.
 
