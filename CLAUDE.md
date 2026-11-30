@@ -37,6 +37,7 @@ The owner works mostly from an **iPad in Safari** and is not a developer. Explai
 ## Files
 - `lib/pdf.js`: the 1-page Change Order form.
 - `lib/pdf-contract.js` and `lib/contract-text.js`: the 5-page legal-size Home Improvement Contract, plus Attachment A and the e-signature certificate.
+  - **Attachment A = the Additional Description Form**, styled after the owner's paper form 204C: Contractor and RE: Project blocks (no fax), "This is an additional description of that certain contract… dated", ruled lines filled to the bottom, and Contractor / Owner or Agent signature lines (filled with the contract signatures). It's added when the page-1 description or the payment schedule overflows, or when the contract form's optional **Additional description** (`additionalDescription`) is filled in.
 - `server.js`: routes.
   - Admin pages are behind `ADMIN_PASSWORD`.
   - Customers sign at `/s/:token`.
