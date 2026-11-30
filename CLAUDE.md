@@ -123,7 +123,7 @@ The owner works mostly from an **iPad in Safari** and is not a developer. Explai
 - **Subcontractors** (`/subcontractors`; files `lib/routes-subs.js`, `lib/views-subs.js`; stored in `db.subs`). A **shared company phonebook**: everyone sees all subs and can add one; only the owner or whoever added a sub can edit or remove it.
   - **Fields:** companyName, contactName, trade (with suggestions), CSLB license #, phone, email, address + cityStateZip (address autofill works via the `address`→`cityStateZip` pair), optional licenseExpires / glExpires / wcExpires, notes.
   - **Paperwork badge:** red "expired" or amber "expires soon" (≤ 30 days) from the worst of the three dates. No reminder emails for subs yet.
-  - **Dashboard:** a wide **Subcontractor Phonebook** tile at the bottom with live search, tap-to-call and tap-to-email.
+  - **Not on the dashboard:** a Phonebook tile was added and then removed at the owner's request. The tab's page is titled "Subcontractor Phonebook"; each row has a navy **Call** button in the first column (visible on phones). Emails are plain text (no mailto pop-up).
   - **Next:** the owner will scan a subcontractor agreement to make it sendable for signature (the sub page has a placeholder card).
 - **Top menu** (order chosen by the owner): + New · Dashboard · Estimates · Invoices · Documents · Customers · Subcontractors · Settings · Log out. The current page is underlined.
   - **Dashboard** (`/dashboard`) holds the "at a glance" totals, the year picker and the Business tiles. Titled **"Owner’s Dashboard"** for the owner, "Name’s Dashboard" for members. Everyone lands there: after logging in, on the bare CRM address (`/` redirects to `/dashboard`) and on `/login` when already logged in.

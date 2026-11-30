@@ -355,25 +355,6 @@ dl.mini dd { margin: 0; text-align: right; font-variant-numeric: tabular-nums; }
 .sigimg { display: block; max-width: 220px; max-height: 70px; margin: .2rem 0 .4rem; }
 .signdraw summary { cursor: pointer; margin: .8rem 0 .4rem; color: var(--muted); }
 
-/* Subcontractor Phonebook (wide dashboard tile) */
-.phonebook .pb-search { width: 100%; max-width: 520px; margin-bottom: .6rem; font: inherit; padding: .62rem .9rem; border: 1px solid #c4c4c4; border-radius: 999px; background: #fff; }
-.phonebook .pb-search:focus { outline: none; border-color: var(--ink); box-shadow: 0 0 0 1px var(--ink); }
-.search.row { max-width: 760px; flex-wrap: nowrap; }
-.search.row input { flex: 1; min-width: 0; }
-.search select { font: inherit; padding: .62rem .9rem; border: 1px solid #c4c4c4; border-radius: 999px; background: #fff; color: inherit; }
-.pb-list { list-style: none; margin: 0; padding: 0; max-height: 420px; overflow-y: auto; }
-.pb-row { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) minmax(0, 1.3fr) minmax(0, 1.4fr) 92px; gap: .4rem 1rem; align-items: center; padding: .65rem 0; border-top: 1px solid var(--rule); }
-.pb-row:first-child { border-top: 0; }
-.pb-row[hidden] { display: none; }
-.pb-name { text-decoration: none; color: inherit; }
-.pb-mail a, .pb-phone a { white-space: nowrap; }
-.pb-mail { overflow: hidden; text-overflow: ellipsis; }
-@media (max-width: 760px) {
-  .pb-row { grid-template-columns: 1fr auto; }
-  .pb-trade, .pb-mail { grid-column: 1; }
-  .pb-phone { grid-column: 2; grid-row: 1; text-align: right; }
-}
 
 .callbtn { padding: .28rem .95rem; }
-.pb-phone { display: flex; align-items: center; gap: .6rem; white-space: nowrap; }
 td.callcol, th.callcol { width: 1%; padding-right: 0; }
