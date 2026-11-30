@@ -152,7 +152,7 @@ const CONTRACT_FIELDS = [
   'number', 'date', 'projectName', 'customerId',
   'ownerName', 'owner2Name', 'ownerAddress', 'ownerCityStateZip', 'ownerPhone', 'ownerFax', 'ownerEmail',
   'workAddress', 'workCityStateZip', 'lender', 'description', 'commencement', 'startDate', 'completionDate',
-  'contractPrice', 'downPayment', 'financeCharge', 'allowances', 'changeOrderFee', 'salesmanName', 'salesmanReg', 'estimateId', 'additionalDescription',
+  'contractPrice', 'downPayment', 'financeCharge', 'allowances', 'changeOrderFee', 'salesmanName', 'salesmanReg', 'estimateId', 'additionalDescription', 'descOnAttachment',
 ];
 const asList = (v) => (Array.isArray(v) ? v : v === undefined ? [] : [v]);
 
@@ -161,6 +161,7 @@ function readContractForm(body) {
   CONTRACT_FIELDS.forEach((k) => { o[k] = String(body[k] ?? '').trim(); });
   o.description = String(body.description ?? '').replace(/\r\n/g, '\n').trim();
   o.additionalDescription = String(body.additionalDescription ?? '').replace(/\r\n/g, '\n').trim().slice(0, 20000);
+  o.descOnAttachment = body.descOnAttachment === '1' ? '1' : '';
   const money = (v) => { const n = f.parseMoney(v); return n === null ? '' : String(Math.abs(n)); };
   o.contractPrice = money(o.contractPrice);
   o.downPayment = /^none$/i.test(o.downPayment) || !o.downPayment ? 'none' : money(o.downPayment);
