@@ -11,7 +11,7 @@ It emails them to customers. The signing link can also be copied and shared by h
 The owner works mostly from an **iPad in Safari** and is not a developer. Explain steps click by click, in plain language.
 
 ## Company (config/company.json)
-- Onyx General Building, Inc. · 17715 Chatsworth St, Suite 209, Granada Hills, CA 91344
+- Onyx General Building, Inc. · 17715 Chatsworth St, Unit 205, Granada Hills, CA 91344
 - Phone (818) 405-8515 · onyxgeneralbuilding@gmail.com
 - CSLB License #1144758, which expires **2027-10-31**.
 - **Insurance**, from the ACORD certificate in `assets/insurance-certificate.pdf`:
