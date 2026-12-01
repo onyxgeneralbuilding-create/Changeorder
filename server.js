@@ -838,6 +838,8 @@ require('./lib/routes-customers')(app, {
   notFound: (res) => html(res, views.notFound({ company }), 404),
 });
 
+require('./lib/routes-leads')(app, { company, appUrl: APP_URL, canSeeCustomer });
+
 require('./lib/routes-estimates')(app, {
   company, html, setFlash, takeFlash, requireLogin, isOwner, creator, pastCustomers, attachCustomer, customerPrefill, appUrl: APP_URL,
   notFound: (res) => html(res, views.notFound({ company }), 404),
