@@ -137,6 +137,8 @@ The owner works mostly from an **iPad in Safari** and is not a developer. Explai
   - **Estimates** (`/estimates`): see below.
 - **Branding:** the app is named **"Onyx General Building CRM (Version BadAss 0.75)"** (0.5 before Nov 30, 2026) (`appName`; formerly "Onyx Contracts Hub"). Customers see only the company name.
 
+- **Website lead spam** (`lib/routes-leads.js`): requests with links or link code (http, www, `<a`, href, spammy TLDs) in name/address/city/details, or digits in the name, are dropped silently (the visitor still sees "thanks"; no customer, no emails). Phones must be a real US number (10 digits, or 11 starting with 1). **Block list** `settings.blockedLeads` (emails, `@domain`, phone numbers or words) is managed in Settings → **Blocked website senders**; a website lead's page has **"Spam? Block & delete"**, which blocks its email and phone and deletes it. The owner asked for this after link spam arrived through the Free Estimate form (Dec 2026).
+
 ## Deployment (Render)
 - **Service:** the dashboard name is `onyx-contracts-hub` (the owner renamed it). The address is still https://onyx-change-orders.onrender.com.
 - **Branch:** deployed from the `claude/customer-email-text-orders-79kttu` branch using `render.yaml`.
