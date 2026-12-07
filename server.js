@@ -232,7 +232,7 @@ const CUSTOMER_KEYS = ['ownerName', 'owner2Name', 'ownerAddress', 'ownerCityStat
 const canSeeCustomer = (req, c) => c && (isOwner(req) || c.createdBy === req.user.id);
 // Saved customers this person can pick from (shape matches the form field names).
 function pastCustomers(req) {
-  return store.listCustomers().filter((c) => canSeeCustomer(req, c))
+  return store.listCustomers().filter((c) => canSeeCustomer(req, c) && c.leadStatus !== 'spam')
     .map((c) => ({ id: c.id, ...Object.fromEntries(CUSTOMER_KEYS.map((k) => [k, c[k] || ''])) }));
 }
 // After a contract/change order form: keep a valid chosen customer, or save a new one.
