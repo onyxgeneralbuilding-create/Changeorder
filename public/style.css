@@ -375,3 +375,16 @@ table.list tfoot td { border-top: 1px solid var(--rule-strong); }
   .costrow .linetotal { padding-bottom: .6rem; }
 }
 td.nowrap { white-space: nowrap; }
+
+/* Job cost sheet header: big profit tile + larger numbers */
+.costhead { display: grid; grid-template-columns: minmax(240px, 1fr) 3fr; gap: 1.2rem; align-items: stretch; margin: 1.2rem 0 1.6rem; }
+.profit-tile { border-radius: 12px; padding: 1.1rem 1.3rem; display: flex; flex-direction: column; justify-content: center; gap: .25rem; background: #ededed; color: #333; }
+.profit-tile b { font-size: 2.6rem; font-weight: 500; letter-spacing: -0.03em; line-height: 1.05; font-variant-numeric: tabular-nums; }
+.profit-tile .stat-label { color: inherit; opacity: .8; }
+.profit-tile .pt-sub { font-size: 1rem; font-weight: 500; }
+.profit-tile.green { background: #e3f3e9; color: #17663d; }
+.profit-tile.amber { background: #fbf0d9; color: #8a5a00; }
+.profit-tile.red { background: #f8e1df; color: #a3231b; }
+.costledger { margin: 0; }
+.costledger b { font-size: 1.75rem; }
+@media (max-width: 760px) { .costhead { grid-template-columns: 1fr; } .profit-tile b { font-size: 2.2rem; } }
