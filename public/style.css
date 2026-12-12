@@ -360,8 +360,8 @@ dl.mini dd { margin: 0; text-align: right; font-variant-numeric: tabular-nums; }
 td.callcol, th.callcol { width: 1%; padding-right: 0; }
 
 /* Job cost sheet editor */
-.costrow { display: grid; grid-template-columns: minmax(0, 3fr) 80px 90px 120px 110px auto; gap: 0 .7rem; align-items: end; border-bottom: 1px solid var(--rule); margin-bottom: .6rem; }
-.costrow.withvendor { grid-template-columns: minmax(0, 2.4fr) minmax(0, 1.5fr) 80px 90px 120px 110px auto; }
+.costrow { display: grid; grid-template-columns: minmax(0, 3fr) 150px 72px 86px 112px 104px auto; gap: 0 .7rem; align-items: end; border-bottom: 1px solid var(--rule); margin-bottom: .6rem; }
+.costrow.withvendor { grid-template-columns: minmax(0, 2.2fr) minmax(0, 1.4fr) 150px 72px 86px 112px 104px auto; }
 .costrow .linetotal { padding-bottom: 1.35rem; font-variant-numeric: tabular-nums; }
 .costrow .rm { margin-bottom: 1.3rem; font-size: .85rem; }
 .costsum { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: .8rem; margin: 1.4rem 0 .4rem; padding: 1rem; background: #f5f6f8; border-radius: 8px; }
@@ -374,3 +374,4 @@ table.list tfoot td { border-top: 1px solid var(--rule-strong); }
   .costrow.withvendor label:nth-of-type(2) { grid-column: 1 / -1; }
   .costrow .linetotal { padding-bottom: .6rem; }
 }
+td.nowrap { white-space: nowrap; }
