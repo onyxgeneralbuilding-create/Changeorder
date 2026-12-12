@@ -828,6 +828,11 @@ app.post('/api/ai/scope', requireLogin, express.json({ limit: '100kb' }), async 
   }
 });
 
+require('./lib/routes-jobcost')(app, {
+  company, html, setFlash, takeFlash, requireLogin, isOwner, creator,
+  notFound: (res) => html(res, views.notFound({ company }), 404),
+});
+
 require('./lib/routes-subs')(app, {
   company, html, setFlash, takeFlash, requireLogin, isOwner, creator,
   notFound: (res) => html(res, views.notFound({ company }), 404),
