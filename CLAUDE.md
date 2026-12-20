@@ -162,7 +162,7 @@ The owner works mostly from an **iPad in Safari** and is not a developer. Explai
   - `ADMIN_PASSWORD` and `SESSION_SECRET`.
   - Email: `SMTP_*`. `SMTP_PASS` is a Gmail App Password. The sender name comes from `EMAIL_FROM_NAME` (default "Onyx General Building"). It is built as {name, address} because a comma in "…, Inc." once made Gmail show the sender as just "Inc.".
   - `NOTIFY_EMAIL`.
-  - `APP_URL` is optional; Render sets `RENDER_EXTERNAL_URL` automatically.
+  - `APP_URL` = https://crm.onyxgeneralbuilding.com (set Dec 19, 2026), so links in emails use the crm address. Without it, Render's `RENDER_EXTERNAL_URL` is used.
 - **Auto-capital:** a script in `layout` capitalizes the first letter of every text input and textarea as you type (owner's request), and sets `autocapitalize="sentences"` for iPad. It skips email, username, password, payment-detail (`pm_`), link and place fields, anything starting with http/www or containing @, and any box with `data-nocap`.
 - **Browser caching:** CSS and JS links are versioned (`?v=hash`), so Safari picks up style changes right away.
 - **Logs:** every request is logged; customer signing tokens are hidden in the logs.
@@ -180,5 +180,4 @@ The owner works mostly from an **iPad in Safari** and is not a developer. Explai
 - Check PDFs visually with `pdftoppm`.
 
 ## Open to-dos
-- **APP_URL:** set it in Render to https://crm.onyxgeneralbuilding.com so email links use the new address (pending with the owner).
 - **Workers' comp renewal:** due 2027-01-26. Update the certificate and dates when it renews.
