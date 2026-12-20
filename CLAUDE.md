@@ -152,8 +152,8 @@ The owner works mostly from an **iPad in Safari** and is not a developer. Explai
 
 ## Deployment (Render)
 - **Service:** the dashboard name is `onyx-contracts-hub` (the owner renamed it). The address is still https://onyx-change-orders.onrender.com, and since Dec 19, 2026 also **https://crm.onyxgeneralbuilding.com** (Render custom domain; Cloudflare DNS CNAME `crm` → onyx-change-orders.onrender.com, DNS only).
-  - **Duplicate service:** the Render workspace also has a second service, **onyx-change-orders** (https://onyx-change-orders-g6a9.onrender.com), deploying the same branch; probably created by `render.yaml` (whose service name is onyx-change-orders). The crm domain was removed from it. Deciding whether to delete it (and how the Blueprint is synced, so it isn't recreated) is pending with the owner.
-- **Branch:** deployed from the `claude/customer-email-text-orders-79kttu` branch using `render.yaml`.
+  - **Duplicate removed (Dec 19, 2026):** a Render Blueprint ("Onyx Change Orders", from `render.yaml`) had created a second service named onyx-change-orders (…-g6a9.onrender.com) after the real one was renamed. The owner deleted the Blueprint and that service; only **onyx-contracts-hub** remains. `render.yaml` is no longer connected to anything (kept as a reference). Don't create a new Blueprint from it, or it will make another service.
+- **Branch:** deployed from the `claude/customer-email-text-orders-79kttu` branch (auto-deploy on commit, set on the service itself).
   - Don't rename the service in `render.yaml`. That can create a second service. Rename it in the Render dashboard instead.
 - **Instance:** the **Starter** plan with a disk, confirmed in November 2026. Each deploy causes about 1–2 minutes of downtime, because services with a disk can't do zero-downtime deploys, so batch changes when possible.
   - The Free plan loses data on restart and sleeps, which breaks reminders.
