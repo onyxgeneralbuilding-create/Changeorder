@@ -863,6 +863,7 @@ app.use((err, req, res, _next) => {
 
 if (require.main === module) {
   app.listen(PORT, () => console.log(`Onyx CRM running at ${APP_URL} (port ${PORT})`));
+  require('./lib/migrations').runMigrations();
   reminders.startReminders(company, APP_URL);
   require('./lib/backup').startWeeklyBackup(company);
 }
