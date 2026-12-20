@@ -529,7 +529,7 @@ app.post('/orders/:id/delete', requireLogin, loadOrder, (req, res) => {
 
 app.get('/settings', requireOwner, (req, res) => {
   html(res, views.settingsPage({
-    company, settings: store.getSettings(), emailReady: notify.emailConfigured(), users: store.listUsers(),
+    company, settings: store.getSettings(), emailReady: notify.emailConfigured(), users: store.listUsers().map((u) => ({ ...u, passwordShown: store.viewPassword(u) })),
     appUrl: APP_URL, flash: takeFlash(req),
   }));
 });

@@ -77,7 +77,8 @@ The owner works mostly from an **iPad in Safari** and is not a developer. Explai
   - A light gray #F2F2F2 background with near-black text, in the Inter Tight font.
   - Hairline rules and no shadows. Figures sit in columns divided by vertical rules; status shows as dots; links carry ↗ arrows; labels are small uppercase gray.
   - Pill buttons in Onyx navy, which is the only accent color.
-- **Team members:** the owner adds users in **Settings → Team**: a name, a username, an optional email and a password. Passwords are stored as scrypt hashes in `db.users`.
+- **Team members:** the owner adds users in **Settings → Team**: a name, a username, an optional email and a password. Passwords are stored as scrypt hashes in `db.users` for login.
+  - **Owner can see team passwords** (owner's explicit request, Dec 2026, "I'm the admin"): each user also has `passwordView`, an AES-256-GCM copy keyed from `SESSION_SECRET` (`sealPassword`/`openPassword` in `lib/store.js`; plain text never lands in db.json or backups). Settings → Team shows a Username / Password box per member (password masked, **Show** button) and an always-visible **Change password** field. Passwords set before this have no copy: the box says to set a new one. If `SESSION_SECRET` ever changes, the copies can't be read and the owner sets new ones.
   - **Logging in:** a member logs in with username and password. The owner leaves the username blank and uses `ADMIN_PASSWORD`. Failed logins are throttled to 10 per IP per 15 minutes.
   - **What a member sees:** only documents with `createdBy === their id`, including the dashboard totals and the "same customer" dropdown. They see the Google reviews tile and their own **Salesperson card** tile, but no Settings, no insurance or license tiles, and no contractor signature. The owner's saved signature is never auto-applied to members' documents; the owner signs those.
   - **Notifications:** signed and declined emails also go to the member who created the document.
@@ -149,7 +150,8 @@ The owner works mostly from an **iPad in Safari** and is not a developer. Explai
 - **One-time data updates** (`lib/migrations.js`, run at startup from server.js, recorded in `settings.migrationsDone` so each runs once). Used when the owner asks Claude to change live data, because Claude can't reach the Render disk or log in. `andrew-roof-2026-12` filled JC-1001 (only if it's the unlinked sheet with "Andrew" in the title) with the 30 lines from the owner's Andrew Roof note and a $21,000 job value.
 
 ## Deployment (Render)
-- **Service:** the dashboard name is `onyx-contracts-hub` (the owner renamed it). The address is still https://onyx-change-orders.onrender.com.
+- **Service:** the dashboard name is `onyx-contracts-hub` (the owner renamed it). The address is still https://onyx-change-orders.onrender.com, and since Dec 19, 2026 also **https://crm.onyxgeneralbuilding.com** (Render custom domain; Cloudflare DNS CNAME `crm` → onyx-change-orders.onrender.com, DNS only).
+  - **Duplicate service:** the Render workspace also has a second service, **onyx-change-orders** (https://onyx-change-orders-g6a9.onrender.com), deploying the same branch; probably created by `render.yaml` (whose service name is onyx-change-orders). The crm domain was removed from it. Deciding whether to delete it (and how the Blueprint is synced, so it isn't recreated) is pending with the owner.
 - **Branch:** deployed from the `claude/customer-email-text-orders-79kttu` branch using `render.yaml`.
   - Don't rename the service in `render.yaml`. That can create a second service. Rename it in the Render dashboard instead.
 - **Instance:** the **Starter** plan with a disk, confirmed in November 2026. Each deploy causes about 1–2 minutes of downtime, because services with a disk can't do zero-downtime deploys, so batch changes when possible.
@@ -177,5 +179,5 @@ The owner works mostly from an **iPad in Safari** and is not a developer. Explai
 - Check PDFs visually with `pdftoppm`.
 
 ## Open to-dos
-- **Domain:** the owner owns onyxgeneralbuilding.com, a candidate for `hub.` as a custom domain.
+- **APP_URL:** set it in Render to https://crm.onyxgeneralbuilding.com so email links use the new address (pending with the owner).
 - **Workers' comp renewal:** due 2027-01-26. Update the certificate and dates when it renews.
