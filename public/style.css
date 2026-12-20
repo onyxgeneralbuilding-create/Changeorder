@@ -101,6 +101,8 @@ main { max-width: 1240px; margin: 0 auto; padding: 2.2rem max(20px, env(safe-are
   border: 1px solid currentColor; vertical-align: middle; background: transparent;
 }
 .badge::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+.jc-group { margin-top: 1.8rem; }
+.jc-group .muted { font-weight: 400; }
 .h1-status { font-size: 1rem; vertical-align: middle; margin-left: .4rem; letter-spacing: 0; }
 .badge.gray { color: #6b6b6b; }
 .badge.blue { color: #12458f; }
