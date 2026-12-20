@@ -399,3 +399,35 @@ td.nowrap { white-space: nowrap; }
 .login-box .stat-label { display: inline-block; min-width: 6.5rem; }
 .login-val { font-size: 1rem; background: #f2f2f2; padding: .15rem .45rem; border-radius: 6px; }
 .login-box .pw-form input { max-width: 260px; margin-top: 0 !important; }
+
+/* Settings page: side menu + one card per section */
+.set-layout { display: grid; grid-template-columns: 190px 1fr; gap: 1.6rem; align-items: start; }
+.set-nav { position: sticky; top: 1rem; display: flex; flex-direction: column; gap: .15rem; font-size: .92rem; }
+.set-nav a { text-decoration: none; color: var(--muted); padding: .4rem .7rem; border-radius: 8px; border-left: 2px solid transparent; }
+.set-nav a:hover { color: var(--ink); background: #fff; }
+.set-nav a.on { color: var(--ink); background: #fff; border-left-color: var(--navy); font-weight: 500; }
+.set-main { min-width: 0; }
+.set-group-title { font-size: .74rem; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); margin: 1.6rem 0 .6rem; }
+.set-group-title:first-child { margin-top: 0; }
+.set-card { scroll-margin-top: 1rem; padding: 1.5rem 1.6rem; }
+.set-head { padding-bottom: .9rem; margin-bottom: 1.1rem; border-bottom: 1px solid var(--rule); }
+.set-head h2 { margin: 0 0 .3rem !important; padding: 0 !important; border: 0 !important; font-size: 1.25rem; }
+.set-head p { margin: 0; font-size: .9rem; }
+.set-save { display: flex; justify-content: flex-end; padding-top: 1rem; margin-top: .4rem; border-top: 1px solid var(--rule); }
+.set-aside { display: flex; align-items: center; gap: .6rem; flex-wrap: wrap; margin-top: 1rem; padding-top: 1rem; border-top: 1px dashed var(--rule); }
+.set-group { border: 0; padding: 0; margin: 0 0 1.3rem; }
+.set-group legend { font-weight: 500; font-size: .95rem; margin-bottom: .6rem; padding: 0; }
+.set-add { margin-top: 1rem; }
+.set-add > summary { list-style: none; display: inline-flex; cursor: pointer; }
+.set-add > summary::-webkit-details-marker { display: none; }
+.set-add[open] > summary { margin-bottom: 1rem; }
+.set-info p { margin: .3rem 0 .8rem; }
+.set-card .team { margin-bottom: 0; }
+@media (max-width: 860px) {
+  .set-layout { grid-template-columns: 1fr; gap: .8rem; }
+  .set-nav { position: sticky; top: 0; z-index: 5; flex-direction: row; overflow-x: auto; background: var(--bg, #f2f2f2); padding: .5rem 0; white-space: nowrap; }
+  .set-nav a { border-left: 0; border-bottom: 2px solid transparent; border-radius: 0; }
+  .set-nav a.on { border-bottom-color: var(--navy); background: transparent; }
+}
+.set-card .pw-form input, #blocked input[name=entry] { font: inherit; font-size: .95rem; padding: .55rem .7rem; border: 1px solid #c4c4c4; border-radius: var(--radius); background: #fff; }
+.set-card .pw-form input:focus, #blocked input[name=entry]:focus { outline: none; border-color: var(--ink); box-shadow: 0 0 0 1px var(--ink); }

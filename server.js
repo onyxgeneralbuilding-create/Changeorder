@@ -649,12 +649,22 @@ app.post('/settings', requireOwner, async (req, res) => {
     wcExpires: /^\d{4}-\d{2}-\d{2}$/.test(str('wcExpires')) ? str('wcExpires') : '',
     licenseExpires: /^\d{4}-\d{2}-\d{2}$/.test(str('licenseExpires')) ? str('licenseExpires') : '',
   };
+  // Settings is split into sections, each with its own Save: keep only that section's fields.
+  const SECTIONS = {
+    signature: ['contractorSignerName', 'contractorSignerTitle', 'contractorInitials', 'autoSign'],
+    contracts: ['cglOption', 'insuranceCompany', 'insurancePhone', 'wcOption', 'salesmanName', 'salesmanReg'],
+    invoices: ['payMethods', 'payDefaults', 'paymentInstructions'],
+    renewals: ['cglExpires', 'wcExpires', 'licenseExpires'],
+    google: [],
+  };
+  const section = str('section');
+  if (SECTIONS[section]) Object.keys(patch).forEach((k) => { if (!SECTIONS[section].includes(k)) delete patch[k]; });
   const sig = String(req.body.signature || '');
-  if (sig.startsWith('data:image/png;base64,')) patch.contractorSignature = sig;
+  if ((!section || section === 'signature') && sig.startsWith('data:image/png;base64,')) patch.contractorSignature = sig;
   // Google listing: accept a Place ID or a Google Maps share link.
   const placeInput = str('googlePlaceId');
   let placeMsg = '';
-  if (placeInput && placeInput !== store.getSettings().googlePlaceId) {
+  if (section && section !== 'google') { /* leave the Google listing alone */ } else if (placeInput && placeInput !== store.getSettings().googlePlaceId) {
     try {
       const found = await reviews.resolvePlace(placeInput);
       patch.googlePlaceId = found.placeId;
@@ -667,7 +677,8 @@ app.post('/settings', requireOwner, async (req, res) => {
   }
   store.updateSettings(patch);
   setFlash(req, `Settings saved.${placeMsg}`, placeMsg.includes('not connected') ? 'error' : 'ok');
-  res.redirect('/settings');
+  const anchor = { signature: 'signature', contracts: 'contracts', invoices: 'payments', renewals: 'renewals', google: 'google' }[section];
+  res.redirect(anchor ? `/settings#${anchor}` : '/settings');
 });
 
 // ---------- customer (public, via secret link) ----------
