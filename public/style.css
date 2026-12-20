@@ -382,6 +382,9 @@ td.nowrap { white-space: nowrap; }
 .profit-tile b { font-size: 2.6rem; font-weight: 500; letter-spacing: -0.03em; line-height: 1.05; font-variant-numeric: tabular-nums; }
 .profit-tile .stat-label { color: inherit; opacity: .8; }
 .profit-tile .pt-sub { font-size: 1rem; font-weight: 500; }
+.profit-tile .pt-split { margin-top: .45rem; padding-top: .55rem; border-top: 1px solid currentColor; font-size: 1.05rem; font-weight: 500; }
+.profit-tile .pt-split .stat-label { display: block; margin-bottom: .15rem; }
+.profit-tile .pt-split b { font-size: 1.5rem; letter-spacing: -0.02em; }
 .profit-tile.green { background: #e3f3e9; color: #17663d; }
 .profit-tile.amber { background: #fbf0d9; color: #8a5a00; }
 .profit-tile.red { background: #f8e1df; color: #a3231b; }
