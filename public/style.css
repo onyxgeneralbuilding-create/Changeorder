@@ -437,3 +437,4 @@ td.nowrap { white-space: nowrap; }
 }
 .set-card .pw-form input, #blocked input[name=entry] { font: inherit; font-size: .95rem; padding: .55rem .7rem; border: 1px solid #c4c4c4; border-radius: var(--radius); background: #fff; }
 .set-card .pw-form input:focus, #blocked input[name=entry]:focus { outline: none; border-color: var(--ink); box-shadow: 0 0 0 1px var(--ink); }
+.seenline { color: #12458f; margin: .2rem 0 0; font-size: .95rem; }
